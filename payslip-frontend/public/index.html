@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaySphere Dashboard - PaySphere Payroll System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>PaySphere Dashboard</h1>
+            <p class="subtitle">Centralized PaySphere Payroll System</p>
+        </header>
+
+        <main class="main-content">
+            <section class="form-section">
+                <h2>Search Payslip in PaySphere</h2>
+                <form id="payslipForm" class="payslip-form">
+                    <div class="form-group">
+                        <label for="employeeId">Employee ID:</label>
+                        <input type="text" id="employeeId" name="employeeId" placeholder="e.g., 1, 2, 3" required>
+                        <small class="form-hint">Enter the numeric employee ID</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="month">Month:</label>
+                        <select id="month" name="month" required>
+                            <option value="">-- Select a Month --</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span id="buttonText">Generate Payslip</span>
+                        <span id="loadingSpinner" class="spinner hidden"></span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="form-section add-section">
+                <h2>Add New Payslip Details</h2>
+                <form id="addPayslipForm" class="payslip-form manual-form">
+                    <div class="form-group">
+                        <label for="newEmployeeId">Employee ID:</label>
+                        <input type="text" id="newEmployeeId" name="employeeId" placeholder="e.g., 6" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newEmployeeName">Employee Name:</label>
+                        <input type="text" id="newEmployeeName" name="employeeName" placeholder="e.g., Riya Sharma" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newMonth">Month:</label>
+                        <select id="newMonth" name="month" required>
+                            <option value="">-- Select a Month --</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newBaseSalary">Base Salary:</label>
+                        <input type="number" id="newBaseSalary" name="baseSalary" min="0" step="0.01" placeholder="e.g., 72000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newDaysAttended">Days Attended:</label>
+                        <input type="number" id="newDaysAttended" name="daysAttended" min="0" max="31" step="1" placeholder="e.g., 24" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newCalculatedSalary">Net Salary:</label>
+                        <input type="number" id="newCalculatedSalary" name="calculatedSalary" min="0" step="0.01" placeholder="Auto-calculated if blank">
+                        <small class="form-hint">Leave blank to use (base salary / 30) x days attended</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-secondary">
+                            <span id="saveButtonText">Save Payslip</span>
+                            <span id="saveLoadingSpinner" class="spinner hidden"></span>
+                        </button>
+                        <button type="reset" class="btn btn-light">Clear</button>
+                    </div>
+                </form>
+                <div id="saveMessage" class="success-message hidden"></div>
+            </section>
+
+            <section id="resultSection" class="result-section hidden">
+                <div id="errorMessage" class="error-message hidden"></div>
+
+                <div id="payslipCard" class="payslip-card hidden">
+                    <div class="card-header">
+                        <h2>Payslip Details</h2>
+                        <button class="btn-close" onclick="closePayslip()">&times;</button>
+                    </div>
+
+                    <div class="card-content">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="label">Employee ID:</span>
+                                <span class="value" id="displayEmployeeId">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Employee Name:</span>
+                                <span class="value" id="displayEmployeeName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Month:</span>
+                                <span class="value" id="displayMonth">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Base Salary:</span>
+                                <span class="value" id="displayBaseSalary">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Days Attended:</span>
+                                <span class="value" id="displayDaysAttended">-</span>
+                            </div>
+                            <div class="info-item highlight">
+                                <span class="label">Net Salary:</span>
+                                <span class="value" id="displayCalculatedSalary">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <p class="footer-text">Generated on <span id="generatedTime">-</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sample-section">
+                <h3>PaySphere Sample Data</h3>
+                <p>Try these combinations in the PaySphere Payroll System:</p>
+                <ul class="sample-list">
+                    <li><strong>Employee 1:</strong> ID = <code>1</code>, Month = <code>May</code> &rarr; Name: Akshay, Base: $75,000</li>
+                    <li><strong>Employee 2:</strong> ID = <code>2</code>, Month = <code>May</code> &rarr; Name: Hardik, Base: $65,000</li>
+                    <li><strong>Employee 3:</strong> ID = <code>3</code>, Month = <code>June</code> &rarr; Name: Tanmay</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 PaySphere Payroll System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

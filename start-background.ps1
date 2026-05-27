@@ -1,0 +1,5 @@
+$env:JAVA_HOME="C:\Program Files\Java\jdk-25"
+Start-Job -ScriptBlock { cd 'C:\Users\gupta\OneDrive\Desktop\Practical Assessment\employee-service'; .\mvnw.cmd clean spring-boot:run } -Name "EmployeeService"
+Start-Job -ScriptBlock { cd 'C:\Users\gupta\OneDrive\Desktop\Practical Assessment\attendance-service'; .\mvnw.cmd clean spring-boot:run } -Name "AttendanceService"
+Start-Job -ScriptBlock { cd 'C:\Users\gupta\OneDrive\Desktop\Practical Assessment\payslip-service'; .\mvnw.cmd clean spring-boot:run } -Name "PayslipService"
+Start-Job -ScriptBlock { cd 'C:\Users\gupta\OneDrive\Desktop\Practical Assessment\payslip-frontend'; npm start } -Name "Frontend"
